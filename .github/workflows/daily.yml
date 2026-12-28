@@ -19,6 +19,6 @@ jobs:
           python-version: "3.12"
 
       - name: Generate candidates
-        run: python discord_username_generator/discord_name_generator.py
+        run: python discord_username_generator/discord_username_generator.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
