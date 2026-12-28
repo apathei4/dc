@@ -16,10 +16,14 @@ def generate_candidates(count=15):
     return sorted(candidates)
 
 def send_discord(names):
-    webhook = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not webhook:
-        print("Webhook non configuré.")
-        return
+   webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+
+if not webhook:
+    print("ERREUR : le secret est absent ou vide.")
+    return
+
+print("Secret présent :", bool(webhook))
+print("Début de l'URL correct :", webhook.startswith("https://discord.com/api/webhooks/"))
 
     message = "**Nouveaux pseudos candidats (disponibilité non vérifiée) :**\n"
     message += "\n".join(f"`{name}`" for name in names)
