@@ -17,7 +17,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          
+      - name: Test Discord connection
+        run: |
+          curl -sS -o /tmp/discord_response.txt -w "HTTP %{http_code}\n" \
+          -H "Content-Type: application/json" \
+          -d '{"content":"Test depuis GitHub Actions"}' \
+          "$DISCORD_WEBHOOK_URL"
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       - name: Generate candidates
         run: python discord_username_generator/discord_username_generator.py
         env:
